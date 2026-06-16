@@ -1,0 +1,19 @@
+# Binaries
+/lobsterfeed
+*.exe
+*.test
+*.out
+
+# SQLite database files
+*.db
+*.db-shm
+*.db-wal
+
+# Env / local config
+.env
+.env.local
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
