@@ -37,7 +37,7 @@ func (q *Queries) DeleteHottest(ctx context.Context, id string) error {
 }
 
 const getHottest = `-- name: GetHottest :one
-SELECT id, title, url, created_at, updated_at FROM hottest
+SELECT id, title, url, is_read, created_at, updated_at FROM hottest
 WHERE id = ? LIMIT 1
 `
 
@@ -48,6 +48,7 @@ func (q *Queries) GetHottest(ctx context.Context, id string) (Hottest, error) {
 		&i.ID,
 		&i.Title,
 		&i.Url,
+		&i.IsRead,
 		&i.CreatedAt,
 		&i.UpdatedAt,
 	)
@@ -55,7 +56,7 @@ func (q *Queries) GetHottest(ctx context.Context, id string) (Hottest, error) {
 }
 
 const listHottest = `-- name: ListHottest :many
-SELECT id, title, url, created_at, updated_at FROM hottest
+SELECT id, title, url, is_read, created_at, updated_at FROM hottest
 ORDER BY created_at DESC
 `
 
@@ -72,6 +73,7 @@ func (q *Queries) ListHottest(ctx context.Context) ([]Hottest, error) {
 			&i.ID,
 			&i.Title,
 			&i.Url,
+			&i.IsRead,
 			&i.CreatedAt,
 			&i.UpdatedAt,
 		); err != nil {
@@ -89,7 +91,7 @@ func (q *Queries) ListHottest(ctx context.Context) ([]Hottest, error) {
 }
 
 const listHottestPaginated = `-- name: ListHottestPaginated :many
-SELECT id, title, url, created_at, updated_at FROM hottest
+SELECT id, title, url, is_read, created_at, updated_at FROM hottest
 ORDER BY created_at DESC
 LIMIT ? OFFSET ?
 `
@@ -112,6 +114,7 @@ func (q *Queries) ListHottestPaginated(ctx context.Context, arg ListHottestPagin
 			&i.ID,
 			&i.Title,
 			&i.Url,
+			&i.IsRead,
 			&i.CreatedAt,
 			&i.UpdatedAt,
 		); err != nil {
@@ -133,7 +136,7 @@ UPDATE hottest
 SET title = ?,
     url = ?
 WHERE id = ?
-RETURNING id, title, url, created_at, updated_at
+RETURNING id, title, url, is_read, created_at, updated_at
 `
 
 type UpdateHottestParams struct {
@@ -149,6 +152,7 @@ func (q *Queries) UpdateHottest(ctx context.Context, arg UpdateHottestParams) (H
 		&i.ID,
 		&i.Title,
 		&i.Url,
+		&i.IsRead,
 		&i.CreatedAt,
 		&i.UpdatedAt,
 	)
@@ -161,7 +165,7 @@ VALUES (?, ?, ?)
 ON CONFLICT(id) DO UPDATE SET
     title = excluded.title,
     url = excluded.url
-RETURNING id, title, url, created_at, updated_at
+RETURNING id, title, url, is_read, created_at, updated_at
 `
 
 type UpsertHottestParams struct {
@@ -177,6 +181,7 @@ func (q *Queries) UpsertHottest(ctx context.Context, arg UpsertHottestParams) (H
 		&i.ID,
 		&i.Title,
 		&i.Url,
+		&i.IsRead,
 		&i.CreatedAt,
 		&i.UpdatedAt,
 	)

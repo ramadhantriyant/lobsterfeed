@@ -98,7 +98,7 @@ func (q *Queries) ListHotTags(ctx context.Context) ([]HotTag, error) {
 }
 
 const listHottestForTag = `-- name: ListHottestForTag :many
-SELECT h.id, h.title, h.url, h.created_at, h.updated_at FROM hottest h
+SELECT h.id, h.title, h.url, h.is_read, h.created_at, h.updated_at FROM hottest h
 JOIN hot_tag ht ON ht.hottest_id = h.id
 WHERE ht.tag_id = ?
 ORDER BY h.created_at DESC
@@ -117,6 +117,7 @@ func (q *Queries) ListHottestForTag(ctx context.Context, tagID int64) ([]Hottest
 			&i.ID,
 			&i.Title,
 			&i.Url,
+			&i.IsRead,
 			&i.CreatedAt,
 			&i.UpdatedAt,
 		); err != nil {
